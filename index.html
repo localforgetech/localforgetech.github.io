@@ -1,695 +1,1024 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom software, websites &amp; apps in Jind | LocalForge Tech</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #0b0f17;
-      color: #f8fafc;
-    }
-    .glass-nav {
-      background: rgba(11, 15, 23, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .card-surface {
-      background-color: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .card-surface:hover {
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-    details > summary {
-      list-style: none;
-    }
-    details > summary::-webkit-details-marker {
-      display: none;
-    }
-    details[open] summary svg {
-      transform: rotate(180deg);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LocalForge Tech — Custom software, websites &amp; apps in Jind</title>
+<meta name="description" content="LocalForge Tech designs and builds custom mobile apps, high-performance websites and workflow automation for businesses in Jind, Haryana and across India." />
+<meta name="theme-color" content="#070b14" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LocalForge Tech" />
+<meta property="og:title" content="LocalForge Tech — Custom software studio in Jind, Haryana" />
+<meta property="og:description" content="Custom mobile apps, high-performance websites and workflow automation for local businesses." />
+<meta property="og:image" content="assets/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<style>
+  :root{
+    --bg:#070b14;
+    --bg-soft:#0a1220;
+    --card:rgba(255,255,255,.025);
+    --line:rgba(255,255,255,.1);
+    --line-soft:rgba(255,255,255,.06);
+    --text:#e7eef9;
+    --muted:#94a3b8;
+    --muted-2:#64748b;
+    --cyan:#38bdf8;
+    --green:#34d399;
+    --rose:#fb7185;
+    --radius:16px;
+    --max:1152px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(60rem 40rem at 80% -10%, rgba(56,189,248,.12), transparent 60%),
+      radial-gradient(50rem 35rem at 0% 10%, rgba(56,189,248,.06), transparent 55%);
+    background-repeat:no-repeat;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(56,189,248,.3);color:#f0f9ff}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  h1,h2,h3,h4,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 16px}
+  @media(min-width:640px){.wrap{padding:0 24px}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;
+    font-size:14px;font-weight:600;line-height:1;cursor:pointer;
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+    font-family:inherit;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--cyan);color:#04121f;box-shadow:0 10px 30px -12px rgba(56,189,248,.6)}
+  .btn-primary:hover{background:#7dd3fc}
+  .btn-outline{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.15);color:var(--text)}
+  .btn-outline:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28)}
+  .btn-wa{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);color:#6ee7b7}
+  .btn-wa:hover{background:rgba(52,211,153,.2)}
+  .btn-lg{height:48px;padding:0 24px;font-size:15px;border-radius:12px}
+  .btn-block{width:100%}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn[disabled]{opacity:.65;cursor:not-allowed}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    border-bottom:1px solid transparent;
+    transition:background-color .3s ease,border-color .3s ease;
+  }
+  .site-header.is-scrolled{background:rgba(7,11,20,.85);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+  .header-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:34px;width:auto}
+  .nav{display:none;align-items:center;gap:2px}
+  .nav a{padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;color:#cbd5e1;transition:background-color .18s,color .18s}
+  .nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+  .header-actions{display:none;align-items:center;gap:8px}
+  .menu-toggle{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+  .menu-toggle svg{width:18px;height:18px}
+  .mobile-menu{display:none;border-top:1px solid var(--line);background:rgba(8,15,29,.98);padding:12px 0 20px}
+  .mobile-menu.is-open{display:block}
+  .mobile-menu a{display:block;padding:12px 8px;border-radius:8px;font-size:15px;font-weight:500;color:#cbd5e1}
+  .mobile-menu a:hover{background:rgba(255,255,255,.05);color:#fff}
+  .mobile-menu .btn{margin-top:8px}
+  @media(min-width:900px){
+    .nav{display:flex}
+    .header-actions{display:flex}
+    .menu-toggle{display:none}
+    .mobile-menu{display:none !important}
+  }
+
+  /* hero */
+  .hero{position:relative;overflow:hidden}
+  .hero-grid{
+    position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(to right,rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,.08) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse at top,black,transparent 75%);
+    mask-image:radial-gradient(ellipse at top,black,transparent 75%);
+  }
+  .hero-inner{position:relative;display:grid;gap:56px;padding-top:56px;padding-bottom:64px}
+  @media(min-width:900px){.hero-inner{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:96px;padding-bottom:96px}}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;
+    border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.08);
+    font-size:12px;font-weight:500;color:#7dd3fc;
+  }
+  .pill .dot{width:6px;height:6px;border-radius:999px;background:var(--cyan)}
+  h1{
+    margin-top:24px;font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;
+    font-weight:700;letter-spacing:-.025em;color:#fff;
+  }
+  .grad{background:linear-gradient(90deg,#7dd3fc,#93c5fd 55%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin-top:24px;max-width:36rem;font-size:16px;line-height:1.7;color:#cbd5e1}
+  @media(min-width:640px){.hero p.lead{font-size:18px}}
+  .hero-cta{margin-top:32px;display:flex;flex-direction:column;gap:12px}
+  @media(min-width:640px){.hero-cta{flex-direction:row}}
+  .hero-note{margin-top:24px;font-size:12px;color:var(--muted-2)}
+
+  .panel-outer{position:relative}
+  .panel-outer::before{content:"";position:absolute;inset:-24px;border-radius:32px;background:rgba(56,189,248,.1);filter:blur(48px);pointer-events:none}
+  .panel{position:relative;border:1px solid var(--line);border-radius:24px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 32px 60px -20px rgba(0,0,0,.6)}
+  .panel-inner{border:1px solid var(--line);border-radius:16px;background:var(--bg-soft);padding:16px}
+  .panel-bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .dots{display:flex;gap:6px}
+  .dots span{width:10px;height:10px;border-radius:999px}
+  .dots span:nth-child(1){background:rgba(251,113,133,.7)}
+  .dots span:nth-child(2){background:rgba(251,191,36,.7)}
+  .dots span:nth-child(3){background:rgba(52,211,153,.7)}
+  .panel-bar em{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+  .cap-list{margin-top:12px;display:grid;gap:10px}
+  .cap{display:flex;align-items:center;gap:12px;border:1px solid var(--line-soft);background:rgba(255,255,255,.02);border-radius:12px;padding:12px}
+  .cap .ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.1);color:#7dd3fc}
+  .cap .ic svg{width:16px;height:16px}
+  .cap .txt{min-width:0;flex:1}
+  .cap .txt b{display:block;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cap .txt span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cap .ok{width:16px;height:16px;flex:none;color:var(--green)}
+  .panel-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(56,189,248,.2);background:rgba(56,189,248,.06);border-radius:12px;padding:10px 12px}
+  .panel-foot span{font-size:11px;font-weight:500;color:#cbd5e1}
+  .panel-foot code{font-size:10px;color:#7dd3fc}
+
+  /* trust strip */
+  .trust{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
+  .trust-grid{display:grid;grid-template-columns:1fr}
+  @media(min-width:640px){.trust-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.trust-grid{grid-template-columns:repeat(4,1fr)}}
+  .trust-item{display:flex;align-items:flex-start;gap:12px;padding:20px 0}
+  @media(min-width:640px){.trust-item{padding:20px 8px}}
+  .trust-item .ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#7dd3fc}
+  .trust-item .ic svg{width:16px;height:16px}
+  .trust-item b{display:block;font-size:13px;font-weight:600;color:#fff}
+  .trust-item span{display:block;font-size:12px;color:var(--muted)}
+
+  /* sections */
+  .section{padding:80px 0}
+  @media(min-width:640px){.section{padding:112px 0}}
+  .section-tinted{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+  h2{margin-top:12px;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;font-weight:700;letter-spacing:-.02em;color:#fff}
+  .section-desc{margin-top:16px;max-width:40rem;font-size:16px;line-height:1.7;color:var(--muted)}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+
+  .cards{display:grid;gap:20px;margin-top:48px}
+  @media(min-width:900px){.cards-3{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);padding:24px;transition:border-color .2s,background-color .2s;
+  }
+  .card:hover{border-color:rgba(56,189,248,.3);background:rgba(255,255,255,.04)}
+  .card .ic{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.1);color:#7dd3fc}
+  .card .ic svg{width:24px;height:24px}
+  .card h3{margin-top:20px;font-size:17px;font-weight:600;color:#fff}
+  .card p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--muted)}
+  .card ul{margin-top:20px;padding-top:20px;border-top:1px solid var(--line-soft);display:grid;gap:10px}
+  .card li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#cbd5e1}
+  .card li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--cyan)}
+
+  /* process */
+  .steps{display:grid;gap:20px;margin-top:48px}
+  @media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:24px}
+  .step-top{display:flex;align-items:center;justify-content:space-between}
+  .step .ic{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.1);color:#7dd3fc}
+  .step .ic svg{width:20px;height:20px}
+  .step .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#475569}
+  .step h3{margin-top:16px;font-size:15px;font-weight:600;color:#fff}
+  .step p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--muted)}
+
+  /* why */
+  .reasons{display:grid;gap:20px;margin-top:48px}
+  @media(min-width:640px){.reasons{grid-template-columns:1fr 1fr}}
+  .reason{display:flex;gap:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:24px}
+  .reason .ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.1);color:#7dd3fc}
+  .reason .ic svg{width:20px;height:20px}
+  .reason h3{font-size:15px;font-weight:600;color:#fff}
+  .reason p{margin-top:6px;font-size:14px;line-height:1.7;color:var(--muted)}
+
+  /* pricing */
+  .plans{display:grid;gap:20px;margin-top:48px}
+  @media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:24px}
+  .plan.featured{border-color:rgba(56,189,248,.4);background:linear-gradient(180deg,rgba(56,189,248,.12),rgba(255,255,255,.02));box-shadow:0 20px 50px -24px rgba(56,189,248,.35)}
+  .plan .badge{position:absolute;top:-12px;left:24px;padding:4px 12px;border-radius:999px;border:1px solid rgba(56,189,248,.4);background:var(--bg-soft);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc}
+  .plan .name{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#cbd5e1}
+  .plan .price{margin-top:12px;display:flex;align-items:baseline;gap:4px}
+  .plan .price b{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#fff}
+  .plan .price span{font-size:14px;color:var(--muted)}
+  .plan .tag{margin-top:4px;font-size:14px;color:var(--muted)}
+  .plan ul{margin-top:24px;padding-top:24px;border-top:1px solid var(--line-soft);display:grid;gap:10px;flex:1}
+  .plan li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#cbd5e1}
+  .plan li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--cyan)}
+  .plan .btn{margin-top:24px}
+  .plans-note{margin:32px auto 0;max-width:40rem;text-align:center;font-size:14px;color:var(--muted)}
+  .plans-note b{color:#fff;font-weight:600}
+
+  /* faq */
+  .faq-grid{display:grid;gap:48px}
+  @media(min-width:1000px){.faq-grid{grid-template-columns:.9fr 1.1fr;align-items:start}}
+  .faq-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item:last-child{border-bottom:0}
+  .faq-item summary{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 0;cursor:pointer;list-style:none;
+    font-size:14px;font-weight:600;color:#fff;transition:color .18s;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary:hover{color:#a5f3fc}
+  .faq-item summary svg{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .2s}
+  .faq-item[open] summary svg{transform:rotate(180deg)}
+  .faq-item p{padding:0 24px 16px 0;font-size:14px;line-height:1.75;color:var(--muted)}
+
+  /* contact + form */
+  .contact-grid{display:grid;gap:40px}
+  @media(min-width:1000px){.contact-grid{grid-template-columns:.85fr 1.15fr;gap:56px}}
+  .info-box{margin-top:32px;display:grid;gap:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:24px}
+  .info-row{display:flex;align-items:flex-start;gap:12px}
+  .info-row svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--cyan)}
+  .info-row b{display:block;font-size:14px;font-weight:600;color:#fff}
+  .info-row span,.info-row a{display:block;font-size:14px;color:var(--muted)}
+  .info-row a:hover{color:#7dd3fc}
+  .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:11px;color:var(--muted)}
+  .form-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  @media(min-width:640px){.form-card{padding:32px}}
+  .form-grid{display:grid;gap:20px}
+  @media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+  .field{display:grid;gap:8px}
+  .field.full{grid-column:1/-1}
+  label{font-size:13px;font-weight:600;color:#cbd5e1}
+  label .req{color:var(--cyan)}
+  input,select,textarea{
+    width:100%;font-family:inherit;font-size:16px;color:var(--text);
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);
+    border-radius:10px;padding:10px 12px;transition:border-color .18s,box-shadow .18s;
+    appearance:none;
+  }
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+  textarea{min-height:104px;resize:vertical}
+  input::placeholder,textarea::placeholder{color:#526176}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(56,189,248,.7);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+  input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:rgba(251,113,133,.7)}
+  .err{font-size:12px;color:var(--rose);display:none}
+  .err.show{display:block}
+  .form-foot{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  @media(min-width:640px){.form-foot{flex-direction:row;align-items:center;justify-content:space-between}}
+  .form-note{font-size:12px;color:var(--muted-2)}
+  .form-alert{display:none;margin-top:20px;padding:10px 12px;border-radius:10px;font-size:12px}
+  .form-alert.show{display:block}
+  .form-alert.error{border:1px solid rgba(251,113,133,.3);background:rgba(251,113,133,.1);color:#fda4af}
+  .success{display:none;text-align:center;padding:16px 8px}
+  .success.show{display:block}
+  .success .tick{width:56px;height:56px;margin:0 auto;display:grid;place-items:center;border-radius:999px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.15);color:#6ee7b7}
+  .success .tick svg{width:28px;height:28px}
+  .success h3{margin-top:20px;font-size:22px;font-weight:700;color:#fff}
+  .success p{margin:8px auto 0;max-width:26rem;font-size:14px;line-height:1.7;color:#cbd5e1}
+  .success .acts{margin-top:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  @media(min-width:640px){.success .acts{flex-direction:row}}
+  .spinner{width:16px;height:16px;border:2px solid rgba(4,18,31,.3);border-top-color:#04121f;border-radius:999px;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* footer */
+  .site-footer{border-top:1px solid var(--line-soft);background:#060a12}
+  .footer-grid{display:grid;gap:40px;padding:48px 0}
+  @media(min-width:760px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  .footer-brand img{height:36px;width:auto}
+  .footer-brand p{margin-top:16px;max-width:20rem;font-size:14px;line-height:1.7;color:var(--muted)}
+  .footer-brand .btn{margin-top:20px;height:36px;font-size:12px}
+  .footer-col h4{margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+  .footer-col li{margin-bottom:10px;font-size:14px;color:var(--muted)}
+  .footer-col a:hover{color:#7dd3fc}
+  .footer-col .row{display:flex;align-items:flex-start;gap:8px}
+  .footer-col .row svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--muted-2)}
+  .footer-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:16px;align-items:flex-start;justify-content:space-between}
+  @media(min-width:640px){.footer-bottom{flex-direction:row;align-items:center}}
+  .footer-bottom p{font-size:12px;color:var(--muted-2)}
+  .footer-links{display:flex;gap:16px;font-size:12px}
+  .footer-links a{color:var(--muted-2)}
+  .footer-links a:hover{color:#7dd3fc}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+</style>
 </head>
-<body class="antialiased selection:bg-sky-400 selection:text-slate-950">
+<body>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 glass-nav">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-      <!-- Brand -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20">
-          LF
-        </div>
-        <div>
-          <div class="font-bold text-white tracking-tight leading-none">
-            LocalForge <span class="text-sky-400">Tech</span>
-          </div>
-          <div class="text-[10px] tracking-[0.2em] text-slate-400 uppercase mt-1">
-            Jind · Haryana
-          </div>
-        </div>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#" aria-label="LocalForge Tech home">
+      <img src="assets/logo.png" alt="LocalForge Tech" width="1355" height="270" />
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-wa" href="https://wa.me/919518616117" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        WhatsApp
       </a>
-
-      <!-- Center Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#services" class="hover:text-white transition">Services</a>
-        <a href="#process" class="hover:text-white transition">Process</a>
-        <a href="#pricing" class="hover:text-white transition">Pricing</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
-      </nav>
-
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <a href="#crm" class="hidden sm:inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white px-3 py-2 rounded-lg transition">
-          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          CRM
-        </a>
-        <a href="https://wa.me/919518616117" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-300 border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-3.5 py-2 rounded-lg transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          WhatsApp
-        </a>
-        <a href="#contact" class="inline-flex items-center text-sm font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 px-4 py-2 rounded-lg transition shadow-md shadow-sky-400/20">
-          Start a project
-        </a>
-      </div>
+      <a class="btn btn-primary" href="#enquiry">Start a project</a>
     </div>
-  </header>
 
-  <!-- Hero Section -->
-  <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-3xl">
-        <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-sky-400 mb-4">
-          Software studio · Jind, Haryana
-        </p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
-          Custom software that fits how your business works.
-        </h1>
-        <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-          LocalForge Tech designs mobile apps, fast websites and internal dashboards for gyms, schools, clinics and shops in Jind and across Haryana — shaped around the way you already work.
-        </p>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+  </div>
 
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm sm:text-base transition shadow-lg shadow-sky-400/20">
-            Start a project
-          </a>
-          <a href="#services" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-white/15 hover:border-white/30 bg-white/5 text-white font-semibold text-sm sm:text-base transition">
-            Explore services
-          </a>
-        </div>
-
-        <p class="mt-6 text-xs sm:text-sm text-slate-400">
-          Fixed-scope quotes · Direct founder access · Support in Hindi and English
-        </p>
-      </div>
-
-      <!-- Quick Highlights Strip -->
-      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="card-surface rounded-2xl p-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">Custom mobile apps</div>
-          <div class="mt-1.5 text-sm font-medium text-white">Member attendance and activity tracking</div>
-        </div>
-        <div class="card-surface rounded-2xl p-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">High-performance websites</div>
-          <div class="mt-1.5 text-sm font-medium text-white">SEO and local search foundations</div>
-        </div>
-        <div class="card-surface rounded-2xl p-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">Automation dashboards</div>
-          <div class="mt-1.5 text-sm font-medium text-white">Automated billing and invoices</div>
-        </div>
-      </div>
-
-      <!-- 4 Value Pillars -->
-      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-4">
-          <div class="text-sm font-semibold text-white">Built in Jind</div>
-          <div class="text-xs text-slate-400 mt-1">Local team, in-person meetings</div>
-        </div>
-        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-4">
-          <div class="text-sm font-semibold text-white">Fixed-scope quotes</div>
-          <div class="text-xs text-slate-400 mt-1">Know the cost before we start</div>
-        </div>
-        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-4">
-          <div class="text-sm font-semibold text-white">You own the code</div>
-          <div class="text-xs text-slate-400 mt-1">Code and data stay yours</div>
-        </div>
-        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-4">
-          <div class="text-sm font-semibold text-white">Support after launch</div>
-          <div class="text-xs text-slate-400 mt-1">We stay on after go-live</div>
-        </div>
-      </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="wrap">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-block" href="#enquiry">Start a project</a>
+      <a class="btn btn-wa btn-block" href="https://wa.me/919518616117" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
     </div>
-  </section>
+  </div>
+</header>
 
-  <!-- Services Section -->
-  <section id="services" class="py-20 sm:py-24 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">What we build</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Software for the work you do every day
-        </h2>
-        <p class="mt-4 text-slate-400 text-base leading-relaxed">
-          We focus on three things and do them well: apps your customers use, websites that bring in enquiries, and internal tools that save your team time.
-        </p>
-      </div>
+<main id="main">
 
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Service 1 -->
-        <div class="card-surface rounded-2xl p-7 flex flex-col justify-between transition">
-          <div>
-            <h3 class="text-xl font-bold text-white">Custom mobile apps</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-              Android and iOS apps for gyms, retail stores and service businesses — built around the way your customers already interact with you.
-            </p>
-            <ul class="mt-6 space-y-3 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> Member attendance and activity tracking</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> Bookings, reminders and push notifications</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> Secure in-app logins and member profiles</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Service 2 -->
-        <div class="card-surface rounded-2xl p-7 flex flex-col justify-between transition">
-          <div>
-            <h3 class="text-xl font-bold text-white">High-performance websites</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-              Fast, mobile-first websites that make it easy for customers to find you on Google and start a conversation in one tap.
-            </p>
-            <ul class="mt-6 space-y-3 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> SEO and local search foundations</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> Quick-loading, responsive pages</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> WhatsApp and enquiry capture built in</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="card-surface rounded-2xl p-7 flex flex-col justify-between transition">
-          <div>
-            <h3 class="text-xl font-bold text-white">Automation dashboards</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-              Replace registers and spreadsheets with internal tools that keep your team in sync and your records in one place.
-            </p>
-            <ul class="mt-6 space-y-3 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> Automated billing and invoices</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> Lead pipeline and client records</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400 font-bold">✓</span> Live reporting for day-to-day decisions</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Process Section -->
-  <section id="process" class="py-20 sm:py-24 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">How we work</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          A clear process, from first call to launch
-        </h2>
-        <p class="mt-4 text-slate-400 text-base">
-          No black boxes. You know what is happening at every stage and what comes next.
-        </p>
-      </div>
-
-      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="card-surface rounded-2xl p-6">
-          <div class="text-xs font-bold tracking-widest text-sky-400">01</div>
-          <h3 class="mt-3 text-lg font-bold text-white">Discover</h3>
-          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-            We talk through your workflow, the problem you want solved and what success looks like. You get a clear scope and a fixed quote.
-          </p>
-        </div>
-
-        <div class="card-surface rounded-2xl p-6">
-          <div class="text-xs font-bold tracking-widest text-sky-400">02</div>
-          <h3 class="mt-3 text-lg font-bold text-white">Design</h3>
-          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-            We map the screens and flows before writing code, so you can see and approve how the product will work.
-          </p>
-        </div>
-
-        <div class="card-surface rounded-2xl p-6">
-          <div class="text-xs font-bold tracking-widest text-sky-400">03</div>
-          <h3 class="mt-3 text-lg font-bold text-white">Build</h3>
-          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-            We build in short, reviewable stages and share progress as we go. You can test each piece as it comes together.
-          </p>
-        </div>
-
-        <div class="card-surface rounded-2xl p-6">
-          <div class="text-xs font-bold tracking-widest text-sky-400">04</div>
-          <h3 class="mt-3 text-lg font-bold text-white">Launch &amp; support</h3>
-          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-            We deploy, hand over the code and stay available for fixes and improvements after go-live.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why LocalForge Section -->
-  <section class="py-20 sm:py-24 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Why LocalForge</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Built with security and ownership in mind
-        </h2>
-        <p class="mt-4 text-slate-400 text-base">
-          Your software should protect your business, not create new risks. These are the standards we hold every project to.
-        </p>
-      </div>
-
-      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="card-surface rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white">End-to-end data protection</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Business and customer data is handled with modern encryption and sensible access controls.
-          </p>
-        </div>
-        <div class="card-surface rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white">Clean, sanitised code</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Inputs are validated and code is reviewed, so the software stays stable and secure in daily use.
-          </p>
-        </div>
-        <div class="card-surface rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white">Restricted admin access</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Internal tools and records sit behind authenticated, role-limited access — not open links.
-          </p>
-        </div>
-        <div class="card-surface rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white">You own your data</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Your code and records stay yours, with exports available whenever you need them.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section id="pricing" class="py-20 sm:py-24 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Starting points</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Transparent pricing, quoted up front
-        </h2>
-        <p class="mt-4 text-slate-400 text-base">
-          Every project is scoped individually, but these are the ranges we usually work in. You get a fixed quote after a short discovery call.
-        </p>
-      </div>
-
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        <!-- Starter -->
-        <div class="card-surface rounded-2xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Starter</div>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="text-3xl sm:text-4xl font-extrabold text-white">₹10,000</span>
-              <span class="text-lg font-semibold text-sky-400">+</span>
-            </div>
-            <p class="mt-2 text-sm text-slate-300 font-medium">Landing page or basic website</p>
-            <ul class="mt-6 space-y-3 text-sm text-slate-400">
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Single-page or small multi-page site</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Mobile-first, responsive design</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Contact form and WhatsApp button</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Basic SEO setup</li>
-            </ul>
-          </div>
-          <a href="#contact" class="mt-8 block text-center w-full py-3 px-4 rounded-xl border border-white/15 hover:border-sky-400 hover:text-sky-300 text-sm font-semibold text-white transition">
-            Enquire about Starter
-          </a>
-        </div>
-
-        <!-- Studio (Most Requested) -->
-        <div class="relative rounded-2xl p-7 bg-slate-900 border-2 border-sky-400/70 shadow-xl shadow-sky-500/10 flex flex-col justify-between">
-          <div class="absolute -top-3.5 right-6 bg-sky-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-            Most requested
-          </div>
-          <div>
-            <div class="text-xs font-bold uppercase tracking-widest text-sky-400">Studio</div>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="text-3xl sm:text-4xl font-extrabold text-white">₹25,000</span>
-              <span class="text-lg font-semibold text-sky-400">+</span>
-            </div>
-            <p class="mt-2 text-sm text-slate-200 font-medium">Custom app or standard portal</p>
-            <ul class="mt-6 space-y-3 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Everything in Starter</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Custom mobile app or web portal</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> User logins and role-based access</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> 30 days of post-launch support</li>
-            </ul>
-          </div>
-          <a href="#contact" class="mt-8 block text-center w-full py-3 px-4 rounded-xl bg-sky-400 hover:bg-sky-300 text-sm font-semibold text-slate-950 transition">
-            Enquire about Studio
-          </a>
-        </div>
-
-        <!-- Scale -->
-        <div class="card-surface rounded-2xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Scale</div>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="text-3xl sm:text-4xl font-extrabold text-white">₹50,000</span>
-              <span class="text-lg font-semibold text-sky-400">+</span>
-            </div>
-            <p class="mt-2 text-sm text-slate-300 font-medium">Advanced platform and automation</p>
-            <ul class="mt-6 space-y-3 text-sm text-slate-400">
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Everything in Studio</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Billing, invoicing and automation</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Admin dashboard and reporting</li>
-              <li class="flex items-start gap-2.5"><span class="text-sky-400">✓</span> Priority support and maintenance</li>
-            </ul>
-          </div>
-          <a href="#contact" class="mt-8 block text-center w-full py-3 px-4 rounded-xl border border-white/15 hover:border-sky-400 hover:text-sky-300 text-sm font-semibold text-white transition">
-            Enquire about Scale
-          </a>
-        </div>
-      </div>
-
-      <p class="mt-8 text-sm text-slate-400 text-center">
-        Need something bigger? Full custom ecosystems start at <span class="text-white font-semibold">₹80,000</span>. Tell us what you have in mind and we will scope it with you.
-      </p>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section id="faq" class="py-20 sm:py-24 border-b border-white/5">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">FAQ</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Questions we hear before every project
-        </h2>
-        <p class="mt-4 text-slate-400 text-base">
-          Still unsure about something? Send us a message on WhatsApp — we are happy to talk it through.
+        <span class="pill"><span class="dot"></span>Software studio · Jind, Haryana</span>
+        <h1>Custom software that <span class="grad">fits how your business works.</span></h1>
+        <p class="lead">
+          LocalForge Tech designs mobile apps, fast websites and internal dashboards for gyms,
+          schools, clinics and shops in Jind and across Haryana — shaped around the way you already work.
         </p>
-      </div>
-
-      <div class="mt-10 divide-y divide-white/10 border-t border-b border-white/10">
-        <!-- FAQ 1 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>How long does a project take?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            A landing page or basic website takes about 1–2 weeks. A custom app or standard portal takes 4–6 weeks. Larger platforms with billing, automation and reporting take 6–10 weeks. The timeline is fixed in writing before we start, and each stage — discovery, design, build, testing — has its own review point so you always know where the project stands. If you have a launch date such as a festival opening or admission season, tell us at the first call and we will plan the scope around it.
-          </p>
-        </details>
-
-        <!-- FAQ 2 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>Do I own the code and my data?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Yes — completely. Everything we build for you, including the source code, designs, database and content, belongs to you once the project is paid for. We hand over the full source repository at launch, and your data can be exported as a standard file at any time. You are never locked into us: you can host it elsewhere, hand it to another developer, or keep us on for support. We do not resell, reuse or publish your business data in any form.
-          </p>
-        </details>
-
-        <!-- FAQ 3 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>What do you need from me to start?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Three things: a short description of how your business runs today (what you currently write in registers, WhatsApp or Excel), any existing logo, photos or content you want used, and one person on your side who can approve designs and answer questions. That is enough for us to prepare a scope and a fixed quote. You do not need a written specification or technical knowledge — we run the discovery conversation and turn it into a plan you can review.
-          </p>
-        </details>
-
-        <!-- FAQ 4 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>How much does a project cost?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Our published starting points are ₹10,000 for a landing page, ₹25,000 for a custom app or standard portal, ₹50,000 for an advanced platform with automation, and ₹80,000+ for a full multi-branch ecosystem. After a short discovery call you get a fixed, itemised quote — not an hourly estimate — so the price does not change unless you ask for extra features. There are no hidden charges for meetings, revisions within the agreed scope, or the handover at the end.
-          </p>
-        </details>
-
-        <!-- FAQ 5 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>How do payments work?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Projects are split into milestones: a booking advance to reserve your slot, a payment when the design is approved, and the balance at launch. You pay by UPI, bank transfer or cash at our Jind office, and every payment gets a receipt with the milestone it covers. For smaller websites we can work with just two payments. Nothing is due before you have seen and agreed to the written scope and quote.
-          </p>
-        </details>
-
-        <!-- FAQ 6 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>Can I request changes after the design is approved?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Yes. Every project includes two rounds of revisions at the design stage, and small text or image changes are free during the build. If you want a feature that was not in the agreed scope, we quote it separately before doing the work — you decide whether to add it, postpone it to a later phase, or skip it. This keeps the original timeline and price intact while still leaving room for the ideas that come up along the way.
-          </p>
-        </details>
-
-        <!-- FAQ 7 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>Do you handle hosting, domains and app publishing?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Yes. We can register or connect your domain, set up hosting and deploy the site or app, then hand you the login details so the accounts stay in your name. For Android apps we prepare and publish the listing on Google Play under your developer account. Ongoing hosting and maintenance are optional — around ₹1,000–₹3,000 a month depending on the size of the project — or you can host it yourself with the instructions we provide.
-          </p>
-        </details>
-
-        <!-- FAQ 8 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>Do you support the software after launch?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Every project includes 30 days of free support after go-live for bug fixes and small adjustments, so problems that appear in the first weeks are handled at no cost. After that you can choose a monthly maintenance plan covering updates, backups, security patches and minor changes, or simply call us when you need something — we do not disappear after launch. Response time is usually the same working day.
-          </p>
-        </details>
-
-        <!-- FAQ 9 -->
-        <details class="group py-5">
-          <summary class="flex items-center justify-between cursor-pointer text-base sm:text-lg font-semibold text-white hover:text-sky-300 transition">
-            <span>Do you work with businesses outside Jind?</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Yes. We are based in Huda Market, Jind and work with clients across Haryana and the rest of India. For clients outside Jind, discovery and reviews happen over a call or WhatsApp with screen sharing, and everything is documented in writing so there is no ambiguity. If you prefer to meet in person, we can arrange a visit — tell us your location and we will work out the details.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact / Start Your Project Section -->
-  <section id="contact" class="py-20 sm:py-24 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <!-- Left Info -->
-        <div class="lg:col-span-5">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Start your project</p>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Tell us what you need built
-          </h2>
-          <p class="mt-4 text-slate-400 text-base leading-relaxed">
-            Share a few details and we will get back to you on WhatsApp to understand your requirements and prepare a fixed quote.
-          </p>
-
-          <div class="mt-8 space-y-5 text-sm">
-            <div>
-              <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Visit us</div>
-              <div class="mt-1 text-slate-200 font-medium">Huda Market, Jind, Haryana 126102</div>
-            </div>
-            <div>
-              <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Call or WhatsApp</div>
-              <a href="tel:+919518616117" class="mt-1 inline-block text-sky-400 hover:underline font-medium">+91 95186 16117</a>
-            </div>
-            <div>
-              <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Hours</div>
-              <div class="mt-1 text-slate-200 font-medium">Mon–Sat, 10:00–19:00 IST</div>
-            </div>
-          </div>
-
-          <div class="mt-8 flex flex-wrap gap-2 text-xs text-slate-300">
-            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">from ₹10,000</span>
-            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">from ₹25,000</span>
-            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10">from ₹50,000</span>
-          </div>
-        </div>
-
-        <!-- Right Form -->
-        <div class="lg:col-span-7">
-          <form id="enquiryForm" class="card-surface rounded-2xl p-6 sm:p-8 space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                  Business name <span class="text-sky-400">*</span>
-                </label>
-                <input type="text" id="businessName" required placeholder="e.g. Jind Fitness Hub" class="w-full rounded-xl bg-slate-950 border border-white/10 focus:border-sky-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                  Your name
-                </label>
-                <input type="text" id="yourName" placeholder="Who should we speak to?" class="w-full rounded-xl bg-slate-950 border border-white/10 focus:border-sky-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                  WhatsApp / phone <span class="text-sky-400">*</span>
-                </label>
-                <input type="tel" id="phone" required placeholder="95186 16117" class="w-full rounded-xl bg-slate-950 border border-white/10 focus:border-sky-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                  Industry
-                </label>
-                <select id="industry" class="w-full rounded-xl bg-slate-950 border border-white/10 focus:border-sky-400 focus:outline-none px-4 py-3 text-sm text-white">
-                  <option value="Gym / Fitness">Gym / Fitness</option>
-                  <option value="School / Coaching / Library">School / Coaching / Library</option>
-                  <option value="Clinic / Healthcare">Clinic / Healthcare</option>
-                  <option value="Retail / Shop">Retail / Shop</option>
-                  <option value="Other Business">Other Business</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                  Estimated budget
-                </label>
-                <select id="budget" class="w-full rounded-xl bg-slate-950 border border-white/10 focus:border-sky-400 focus:outline-none px-4 py-3 text-sm text-white">
-                  <option value="₹10,000+ (Starter)">₹10,000+ (Starter)</option>
-                  <option value="₹25,000+ (Studio)">₹25,000+ (Studio)</option>
-                  <option value="₹50,000+ (Scale)">₹50,000+ (Scale)</option>
-                  <option value="₹80,000+ (Custom Ecosystem)">₹80,000+ (Custom)</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-                What do you need built?
-              </label>
-              <textarea id="details" rows="4" placeholder="e.g. A member app with attendance, fee reminders and a small admin dashboard." class="w-full rounded-xl bg-slate-950 border border-white/10 focus:border-sky-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500"></textarea>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <p class="text-xs text-slate-400">
-                No spam. We only use these details to reply to your enquiry.
-              </p>
-              <button type="submit" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition cursor-pointer shrink-0">
-                Send enquiry
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="py-14 text-sm text-slate-400">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-        <!-- Brand Column -->
-        <div class="md:col-span-5">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center text-slate-950 font-extrabold text-xs">
-              LF
-            </div>
-            <div>
-              <div class="font-bold text-white leading-none">LocalForge <span class="text-sky-400">Tech</span></div>
-              <div class="text-[10px] tracking-[0.2em] text-slate-500 uppercase mt-1">Jind · Haryana</div>
-            </div>
-          </div>
-          <p class="mt-4 text-slate-400 max-w-sm leading-relaxed">
-            A software studio in Jind building apps, websites and automation for local businesses across Haryana.
-          </p>
-          <a href="https://wa.me/919518616117" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-emerald-300 border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-4 py-2 rounded-lg transition">
-            Chat on WhatsApp
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#enquiry">
+            Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
+          <a class="btn btn-outline btn-lg" href="#services">Explore services</a>
         </div>
-
-        <!-- Explore -->
-        <div class="md:col-span-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-white mb-4">Explore</div>
-          <ul class="space-y-2.5">
-            <li><a href="#services" class="hover:text-white transition">Services</a></li>
-            <li><a href="#process" class="hover:text-white transition">Process</a></li>
-            <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
-            <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact -->
-        <div class="md:col-span-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-white mb-4">Contact</div>
-          <ul class="space-y-2.5">
-            <li>Huda Market, Jind, Haryana 126102</li>
-            <li><a href="tel:+919518616117" class="hover:text-white transition">+91 95186 16117</a></li>
-            <li>Mon–Sat, 10:00–19:00 IST</li>
-          </ul>
-        </div>
+        <p class="hero-note">Fixed-scope quotes · Direct founder access · Support in Hindi and English</p>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <div>© 2026 LocalForge Tech. All rights reserved.</div>
-        <div class="flex items-center gap-6">
-          <a href="#crm" class="hover:text-slate-300 transition">CRM portal</a>
-          <a href="#contact" class="hover:text-slate-300 transition">Start a project</a>
+      <div class="panel-outer">
+        <div class="panel">
+          <div class="panel-inner">
+            <div class="panel-bar">
+              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <em>What we build</em>
+            </div>
+            <div class="cap-list">
+              <div class="cap">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+                <span class="txt"><b>Custom mobile apps</b><span>Member attendance and activity tracking</span></span>
+                <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div class="cap">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+                <span class="txt"><b>High-performance websites</b><span>SEO and local search foundations</span></span>
+                <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div class="cap">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+                <span class="txt"><b>Automation dashboards</b><span>Automated billing and invoices</span></span>
+                <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+            </div>
+            <div class="panel-foot">
+              <span>Design → Build → Launch</span>
+              <code>localforgetech</code>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- WhatsApp Form Handler -->
-  <script>
-    document.getElementById('enquiryForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const business = document.getElementById('businessName').value.trim();
-      const name = document.getElementById('yourName').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const industry = document.getElementById('industry').value;
-      const budget = document.getElementById('budget').value;
-      const details = document.getElementById('details').value.trim();
+  <section class="trust" aria-label="Why work with us">
+    <div class="wrap trust-grid">
+      <div class="trust-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><b>Built in Jind</b><span>Local team, in-person meetings</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><b>Fixed-scope quotes</b><span>Know the cost before we start</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+        <div><b>You own the code</b><span>Code and data stay yours</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="m4.93 4.93 14.14 14.14"/></svg></span>
+        <div><b>Support after launch</b><span>We stay on after go-live</span></div>
+      </div>
+    </div>
+  </section>
 
-      const message = [
-        `Hi LocalForge Tech, I'd like to start a project:`,
-        `• Business: ${business}`,
-        name ? `• Name: ${name}` : null,
-        `• Phone: ${phone}`,
-        `• Industry: ${industry}`,
-        `• Budget: ${budget}`,
-        details ? `• Requirements: ${details}` : null
-      ].filter(Boolean).join('\n');
+  <section class="section" id="services">
+    <div class="wrap">
+      <p class="eyebrow">What we build</p>
+      <h2>Software for the work you do every day</h2>
+      <p class="section-desc">We focus on three things and do them well: apps your customers use, websites that bring in enquiries, and internal tools that save your team time.</p>
 
-      const waUrl = `https://wa.me/919518616117?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank', 'noopener');
+      <div class="cards cards-3">
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+          <h3>Custom mobile apps</h3>
+          <p>Android and iOS apps for gyms, retail stores and service businesses — built around the way your customers already interact with you.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Member attendance and activity tracking</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bookings, reminders and push notifications</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Secure in-app logins and member profiles</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+          <h3>High-performance websites</h3>
+          <p>Fast, mobile-first websites that make it easy for customers to find you on Google and start a conversation in one tap.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>SEO and local search foundations</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Quick-loading, responsive pages</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp and enquiry capture built in</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+          <h3>Automation dashboards</h3>
+          <p>Replace registers and spreadsheets with internal tools that keep your team in sync and your records in one place.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Automated billing and invoices</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lead pipeline and client records</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live reporting for day-to-day decisions</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" id="process">
+    <div class="wrap">
+      <p class="eyebrow">How we work</p>
+      <h2>A clear process, from first call to launch</h2>
+      <p class="section-desc">No black boxes. You know what is happening at every stage and what comes next.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
+            <span class="num">01</span>
+          </div>
+          <h3>Discover</h3>
+          <p>We talk through your workflow, the problem you want solved and what success looks like. You get a clear scope and a fixed quote.</p>
+        </div>
+        <div class="step">
+          <div class="step-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="num">02</span>
+          </div>
+          <h3>Design</h3>
+          <p>We map the screens and flows before writing code, so you can see and approve how the product will work.</p>
+        </div>
+        <div class="step">
+          <div class="step-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg></span>
+            <span class="num">03</span>
+          </div>
+          <h3>Build</h3>
+          <p>We build in short, reviewable stages and share progress as we go. You can test each piece as it comes together.</p>
+        </div>
+        <div class="step">
+          <div class="step-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="m4.93 4.93 14.14 14.14"/></svg></span>
+            <span class="num">04</span>
+          </div>
+          <h3>Launch &amp; support</h3>
+          <p>We deploy, hand over the code and stay available for fixes and improvements after go-live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <p class="eyebrow">Why LocalForge</p>
+      <h2>Built with security and ownership in mind</h2>
+      <p class="section-desc">Your software should protect your business, not create new risks. These are the standards we hold every project to.</p>
+
+      <div class="reasons">
+        <div class="reason">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div>
+            <h3>End-to-end data protection</h3>
+            <p>Business and customer data is handled with modern encryption and sensible access controls.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+          <div>
+            <h3>Clean, sanitised code</h3>
+            <p>Inputs are validated and code is reviewed, so the software stays stable and secure in daily use.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+          <div>
+            <h3>Restricted admin access</h3>
+            <p>Internal tools and records sit behind authenticated, role-limited access — not open links.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
+          <div>
+            <h3>You own your data</h3>
+            <p>Your code and records stay yours, with exports available whenever you need them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow center">Starting points</p>
+      <h2 class="center">Transparent pricing, quoted up front</h2>
+      <p class="section-desc center">Every project is scoped individually, but these are the ranges we usually work in. You get a fixed quote after a short discovery call.</p>
+
+      <div class="plans">
+        <article class="plan">
+          <p class="name">Starter</p>
+          <p class="price"><b>₹10,000</b><span>+</span></p>
+          <p class="tag">Landing page or basic website</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Single-page or small multi-page site</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mobile-first, responsive design</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Contact form and WhatsApp button</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Basic SEO setup</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#enquiry" data-plan="Starter">Enquire about Starter</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="badge">Most requested</span>
+          <p class="name">Studio</p>
+          <p class="price"><b>₹25,000</b><span>+</span></p>
+          <p class="tag">Custom app or standard portal</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Custom mobile app or web portal</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>User logins and role-based access</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30 days of post-launch support</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#enquiry" data-plan="Studio">Enquire about Studio</a>
+        </article>
+
+        <article class="plan">
+          <p class="name">Scale</p>
+          <p class="price"><b>₹50,000</b><span>+</span></p>
+          <p class="tag">Advanced platform and automation</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Studio</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Billing, invoicing and automation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Admin dashboard and reporting</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Priority support and maintenance</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#enquiry" data-plan="Scale">Enquire about Scale</a>
+        </article>
+      </div>
+
+      <p class="plans-note">Need something bigger? Full custom ecosystems start at <b>₹80,000</b>. Tell us what you have in mind and we will scope it with you.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions we hear before every project</h2>
+        <p class="section-desc">Still unsure about something? Send us a message on WhatsApp — we are happy to talk it through.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How long does a project take?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>A landing page or basic website takes about 1–2 weeks. A custom app or standard portal takes 4–6 weeks. Larger platforms with billing, automation and reporting take 6–10 weeks. The timeline is fixed in writing before we start, and each stage — discovery, design, build, testing — has its own review point so you always know where the project stands. If you have a launch date such as a festival opening or admission season, tell us at the first call and we will plan the scope around it.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I own the code and my data?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Yes — completely. Everything we build for you, including the source code, designs, database and content, belongs to you once the project is paid for. We hand over the full source repository at launch, and your data can be exported as a standard file at any time. You are never locked into us: you can host it elsewhere, hand it to another developer, or keep us on for support. We do not resell, reuse or publish your business data in any form.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What do you need from me to start?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Three things: a short description of how your business runs today (what you currently write in registers, WhatsApp or Excel), any existing logo, photos or content you want used, and one person on your side who can approve designs and answer questions. That is enough for us to prepare a scope and a fixed quote. You do not need a written specification or technical knowledge — we run the discovery conversation and turn it into a plan you can review.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How much does a project cost?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Our published starting points are ₹10,000 for a landing page, ₹25,000 for a custom app or standard portal, ₹50,000 for an advanced platform with automation, and ₹80,000+ for a full multi-branch ecosystem. After a short discovery call you get a fixed, itemised quote — not an hourly estimate — so the price does not change unless you ask for extra features. There are no hidden charges for meetings, revisions within the agreed scope, or the handover at the end.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do payments work?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Projects are split into milestones: a booking advance to reserve your slot, a payment when the design is approved, and the balance at launch. You pay by UPI, bank transfer or cash at our Jind office, and every payment gets a receipt with the milestone it covers. For smaller websites we can work with just two payments. Nothing is due before you have seen and agreed to the written scope and quote.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I request changes after the design is approved?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Yes. Every project includes two rounds of revisions at the design stage, and small text or image changes are free during the build. If you want a feature that was not in the agreed scope, we quote it separately before doing the work — you decide whether to add it, postpone it to a later phase, or skip it. This keeps the original timeline and price intact while still leaving room for the ideas that come up along the way.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you handle hosting, domains and app publishing?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Yes. We can register or connect your domain, set up hosting and deploy the site or app, then hand you the login details so the accounts stay in your name. For Android apps we prepare and publish the listing on Google Play under your developer account. Ongoing hosting and maintenance are optional — around ₹1,000–₹3,000 a month depending on the size of the project — or you can host it yourself with the instructions we provide.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you support the software after launch?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Every project includes 30 days of free support after go-live for bug fixes and small adjustments, so problems that appear in the first weeks are handled at no cost. After that you can choose a monthly maintenance plan covering updates, backups, security patches and minor changes, or simply call us when you need something — we do not disappear after launch. Response time is usually the same working day.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you work with businesses outside Jind?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>Yes. We are based in Huda Market, Jind and work with clients across Haryana and the rest of India. For clients outside Jind, discovery and reviews happen over a call or WhatsApp with screen sharing, and everything is documented in writing so there is no ambiguity. If you prefer to meet in person, we can arrange a visit — tell us your location and we will work out the details.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" id="enquiry">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Start your project</p>
+        <h2>Tell us what you need built</h2>
+        <p class="section-desc">Share a few details and we will get back to you on WhatsApp to understand your requirements and prepare a fixed quote.</p>
+
+        <div class="info-box">
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><b>Visit us</b><span>Huda Market, Jind, Haryana 126102</span></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div><b>Call or WhatsApp</b><a href="tel:+919518616117">+91 95186 16117</a></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <div><b>Hours</b><span>Mon–Sat, 10:00–19:00 IST</span></div>
+          </div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">from ₹10,000</span>
+          <span class="chip">from ₹25,000</span>
+          <span class="chip">from ₹50,000</span>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="enquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="businessName">Business name <span class="req">*</span></label>
+              <input id="businessName" name="businessName" type="text" autocomplete="organization" placeholder="e.g. Jind Fitness Hub" required />
+              <span class="err" id="businessName-err">Enter your business name.</span>
+            </div>
+
+            <div class="field">
+              <label for="contactPerson">Your name</label>
+              <input id="contactPerson" name="contactPerson" type="text" autocomplete="name" placeholder="Who should we speak to?" />
+            </div>
+
+            <div class="field">
+              <label for="phone">WhatsApp / phone <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="95186 16117" required />
+              <span class="err" id="phone-err">Enter a valid phone number.</span>
+            </div>
+
+            <div class="field">
+              <label for="industry">Industry</label>
+              <select id="industry" name="industry">
+                <option>Education</option>
+                <option>Healthcare</option>
+                <option>Retail</option>
+                <option>Gym &amp; Fitness</option>
+                <option>Real Estate</option>
+                <option>Services</option>
+                <option>Hospitality</option>
+                <option selected>Other</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="budget">Estimated budget</label>
+              <select id="budget" name="budget">
+                <option value="10000">₹10,000 — Landing page / basic website</option>
+                <option value="25000" selected>₹25,000 — Custom app / standard portal</option>
+                <option value="50000">₹50,000 — Advanced platform &amp; automation</option>
+                <option value="80000">₹80,000+ — Full custom ecosystem</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="notes">What do you need built?</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="e.g. A member app with attendance, fee reminders and a small admin dashboard."></textarea>
+            </div>
+          </div>
+
+          <div class="form-alert error" id="formAlert" role="alert"></div>
+
+          <div class="form-foot">
+            <p class="form-note">No spam. We only use these details to reply to your enquiry.</p>
+            <button class="btn btn-primary btn-lg" type="submit" id="submitBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <span id="submitLabel">Send enquiry</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="success" id="successPanel" aria-live="polite">
+          <div class="tick">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>Thanks, <span id="successName">there</span>.</h3>
+          <p>WhatsApp should have opened with your enquiry ready to send. Press send there and we will reply to plan your project.</p>
+          <div class="acts">
+            <a class="btn btn-primary" id="successWa" href="https://wa.me/919518616117" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>
+            <button class="btn btn-outline" type="button" id="resetForm">Submit another enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="LocalForge Tech" width="1355" height="270" />
+        <p>A software studio in Jind building apps, websites and automation for local businesses across Haryana.</p>
+        <a class="btn btn-wa" href="https://wa.me/919518616117" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Huda Market, Jind, Haryana 126102
+          </li>
+          <li class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+919518616117">+91 95186 16117</a>
+          </li>
+          <li class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Mon–Sat, 10:00–19:00 IST
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> LocalForge Tech. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="licenses.html">Licenses</a>
+        <a href="#enquiry">Start a project</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var WHATSAPP = "919518616117";
+
+  var header = document.getElementById("siteHeader");
+  var onScroll = function () {
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  var toggle = document.getElementById("menuToggle");
+  var menu = document.getElementById("mobileMenu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-  </script>
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        menu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+      }
+    });
+  }
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  document.querySelectorAll("[data-plan]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var plan = link.getAttribute("data-plan");
+      var budget = document.getElementById("budget");
+      if (!budget) return;
+      if (plan === "Starter") budget.value = "10000";
+      if (plan === "Studio") budget.value = "25000";
+      if (plan === "Scale") budget.value = "50000";
+    });
+  });
+
+  var form = document.getElementById("enquiryForm");
+  var alertBox = document.getElementById("formAlert");
+  var successPanel = document.getElementById("successPanel");
+  var submitBtn = document.getElementById("submitBtn");
+  var submitLabel = document.getElementById("submitLabel");
+  var successName = document.getElementById("successName");
+  var successWa = document.getElementById("successWa");
+
+  function setError(id, show) {
+    var input = document.getElementById(id);
+    var err = document.getElementById(id + "-err");
+    if (!input || !err) return;
+    input.setAttribute("aria-invalid", show ? "true" : "false");
+    err.classList.toggle("show", show);
+  }
+
+  function clearAlert() {
+    alertBox.classList.remove("show");
+    alertBox.textContent = "";
+  }
+
+  function validate() {
+    var ok = true;
+    var firstBad = null;
+
+    var business = document.getElementById("businessName");
+    var businessBad = business.value.trim().length < 2;
+    setError("businessName", businessBad);
+    if (businessBad) { ok = false; firstBad = firstBad || business; }
+
+    var phone = document.getElementById("phone");
+    var digits = phone.value.replace(/[^0-9]/g, "");
+    var phoneBad = digits.length < 7 || digits.length > 20;
+    setError("phone", phoneBad);
+    if (phoneBad) { ok = false; firstBad = firstBad || phone; }
+
+    if (firstBad) firstBad.focus();
+    return ok;
+  }
+
+  ["businessName", "phone"].forEach(function (id) {
+    var input = document.getElementById(id);
+    if (input) {
+      input.addEventListener("input", function () {
+        if (input.value.trim().length > 0) setError(id, false);
+      });
+    }
+  });
+
+  function buildMessage(values) {
+    var budgets = {
+      "10000": "₹10,000 — Landing page / basic website",
+      "25000": "₹25,000 — Custom app / standard portal",
+      "50000": "₹50,000 — Advanced platform & automation",
+      "80000": "₹80,000+ — Full custom ecosystem"
+    };
+    var budgetLabel = budgets[values.budget] || values.budget;
+
+    var lines = [
+      "Hello LocalForge Tech, I would like to discuss a project.",
+      "",
+      "Business: " + values.businessName
+    ];
+    if (values.contactPerson) lines.push("Contact: " + values.contactPerson);
+    lines.push("Phone: " + values.phone);
+    lines.push("Industry: " + values.industry);
+    lines.push("Budget: " + budgetLabel);
+    if (values.notes) lines.push("Requirements: " + values.notes);
+
+    return lines.join("\n");
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      clearAlert();
+
+      if (!validate()) {
+        alertBox.textContent = "Please check the highlighted fields and try again.";
+        alertBox.classList.add("show");
+        return;
+      }
+
+      var values = {
+        businessName: document.getElementById("businessName").value.trim(),
+        contactPerson: document.getElementById("contactPerson").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        industry: document.getElementById("industry").value,
+        budget: document.getElementById("budget").value,
+        notes: document.getElementById("notes").value.trim()
+      };
+
+      var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(buildMessage(values));
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = "Opening WhatsApp…";
+      var spinner = document.createElement("span");
+      spinner.className = "spinner";
+      submitBtn.insertBefore(spinner, submitBtn.firstChild);
+
+      window.setTimeout(function () {
+        window.open(url, "_blank", "noopener");
+        successName.textContent = values.businessName;
+        successWa.setAttribute("href", url);
+        form.style.display = "none";
+        successPanel.classList.add("show");
+        successPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        submitBtn.disabled = false;
+        submitLabel.textContent = "Send enquiry";
+        if (spinner.parentNode) spinner.parentNode.removeChild(spinner);
+      }, 350);
+    });
+  }
+
+  var resetBtn = document.getElementById("resetForm");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      form.reset();
+      setError("businessName", false);
+      setError("phone", false);
+      clearAlert();
+      successPanel.classList.remove("show");
+      form.style.display = "";
+      document.getElementById("businessName").focus();
+    });
+  }
+})();
+</script>
 </body>
 </html>
