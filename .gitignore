@@ -119,3 +119,4 @@ $RECYCLE.BIN/
 # downloadable source bundles
 public/localforge-source.zip
 *.zip
+.env*
