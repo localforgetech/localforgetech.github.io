@@ -70,6 +70,8 @@
   .btn-outline:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28)}
   .btn-wa{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);color:#6ee7b7}
   .btn-wa:hover{background:rgba(52,211,153,.2)}
+  .btn-crm{background:transparent;border-color:transparent;color:#94a3b8;height:auto;padding:8px 10px;font-size:13px;font-weight:500}
+  .btn-crm:hover{background:rgba(255,255,255,.05);color:#7dd3fc}
   .btn-lg{height:48px;padding:0 24px;font-size:15px;border-radius:12px}
   .btn-block{width:100%}
   .btn svg{width:16px;height:16px;flex:none}
@@ -337,6 +339,10 @@
     </nav>
 
     <div class="header-actions">
+      <a class="btn btn-crm" data-crm href="https://crm.localforgetech.com" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        CRM
+      </a>
       <a class="btn btn-wa" href="https://wa.me/919518616117" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
         WhatsApp
@@ -357,6 +363,7 @@
       <a href="#faq">FAQ</a>
       <a class="btn btn-primary btn-block" href="#enquiry">Start a project</a>
       <a class="btn btn-wa btn-block" href="https://wa.me/919518616117" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+      <a class="btn btn-outline btn-block" data-crm href="https://crm.localforgetech.com" rel="noopener">Team CRM login</a>
     </div>
   </div>
 </header>
@@ -841,6 +848,7 @@
       <p>© <span id="year">2026</span> LocalForge Tech. All rights reserved.</p>
       <div class="footer-links">
         <a href="licenses.html">Licenses</a>
+        <a data-crm href="https://crm.localforgetech.com" rel="noopener">Team CRM</a>
         <a href="#enquiry">Start a project</a>
       </div>
     </div>
@@ -852,6 +860,13 @@
   "use strict";
 
   var WHATSAPP = "919518616117";
+
+  /* Change this one line to your deployed CRM address. */
+  var CRM_URL = "https://crm.localforgetech.com";
+
+  document.querySelectorAll("[data-crm]").forEach(function (link) {
+    link.setAttribute("href", CRM_URL);
+  });
 
   var header = document.getElementById("siteHeader");
   var onScroll = function () {
