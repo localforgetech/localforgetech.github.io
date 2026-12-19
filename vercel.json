@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static",
+      "config": {
+        "maxAge": "1d"
+      }
+    },
+    {
+      "src": "licenses.html",
+      "use": "@vercel/static",
+      "config": {
+        "maxAge": "1d"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/^assets\\/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/^(.*)\\.html$",
+      "dest": "/$1.html"
+    },
+    {
+      "src": "/^.*$",
+      "dest": "/index.html"
+    }
+  ]
+}
